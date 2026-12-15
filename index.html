@@ -3,34 +3,41 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ESKİCAMİ 2387/433 — 360° Sanal Tur | 404 DESIGN LAB</title>
-<meta name="description" content="Mustafa Güloğlu & Hissedarları — Eskicami 2387/433 Dış Cephe & Zemin Kat İç Mekan 360° İnteraktif Sanal Tur | 404 DESIGN LAB" />
+<title>ESKİCAMİ 2387/433 — 8K 360° Sanal Tur (12 Nokta) | 404 DESIGN LAB</title>
+<meta name="description" content="Mustafa Güloğlu & Hissedarları — Eskicami 2387/433 Tüm Dış Cephe & Zemin Kat İç Mekan 12 Noktalı 8K 360° İnteraktif Sanal Tur | 404 DESIGN LAB" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="ESKİCAMİ 2387/433 — 360° Sanal Tur | 404 DESIGN LAB" />
-<meta property="og:description" content="Dış Cephe, Apartman Girişi, Rüzgarlık, Asansör & Merdiven Holü ve Koridor 360° İnteraktif Sanal Tur" />
+<meta property="og:title" content="ESKİCAMİ 2387/433 — 8K 360° Sanal Tur | 404 DESIGN LAB" />
+<meta property="og:description" content="12 Kamera Noktası: 8 Dış Mekan + 4 Zemin Kat İç Mekan — Gerçek 8K 360° İnteraktif Sanal Tur" />
 <meta property="og:image" content="https://turgayolcu.github.io/eskicami-2387-360-tur/og-preview.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
   :root {
-    --gold: #d6b272;
-    --gold-glow: rgba(214, 178, 114, 0.55);
-    --bg-glass: rgba(18, 18, 22, 0.72);
-    --border-glass: rgba(214, 178, 114, 0.32);
-    --text: #f5f2eb;
+    --gold: #d8b574;
+    --gold-glow: rgba(216, 181, 116, 0.55);
+    --bg-glass: rgba(16, 16, 20, 0.76);
+    --border-glass: rgba(216, 181, 116, 0.34);
+    --text: #f6f3ec;
     --muted: #b8b2a6;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0b0d; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0a0c; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); }
   #glcanvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; display: block; }
   #glcanvas:active { cursor: grabbing; }
 
   #fade-overlay {
     position: fixed; inset: 0; background: #09090b; opacity: 0; pointer-events: none;
-    transition: opacity 0.35s ease; z-index: 25;
+    transition: opacity 0.28s ease; z-index: 25;
+    display: flex; align-items: center; justify-content: center;
   }
-  #fade-overlay.active { opacity: 1; }
+  #fade-overlay.active { opacity: 0.88; }
+  .spinner {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 3px solid rgba(216, 181, 116, 0.2); border-top-color: var(--gold);
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   #hotspots { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
   .hotspot {
@@ -40,81 +47,97 @@
   }
   .hotspot:hover { transform: translate(-50%, -50%) scale(1.1); }
   .hs-ring {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: rgba(18, 18, 22, 0.78); border: 2px solid var(--gold);
-    box-shadow: 0 0 0 6px rgba(214, 178, 114, 0.18), 0 8px 24px rgba(0,0,0,0.55);
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(16, 16, 20, 0.8); border: 2px solid var(--gold);
+    box-shadow: 0 0 0 6px rgba(216, 181, 116, 0.18), 0 8px 24px rgba(0,0,0,0.55);
     display: flex; align-items: center; justify-content: center;
     animation: pulse 2.2s infinite;
   }
-  .hs-ring svg { width: 20px; height: 20px; fill: var(--gold); }
+  .hs-ring svg { width: 19px; height: 19px; fill: var(--gold); }
   .hs-label {
-    background: rgba(16, 16, 20, 0.88); border: 1px solid var(--border-glass);
-    color: var(--text); font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+    background: rgba(14, 14, 18, 0.9); border: 1px solid var(--border-glass);
+    color: var(--text); font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
     padding: 5px 11px; border-radius: 20px; white-space: nowrap;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.45); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5); backdrop-filter: blur(8px);
   }
   @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(214,178,114,0.55), 0 8px 24px rgba(0,0,0,0.5); }
-    70%  { box-shadow: 0 0 0 14px rgba(214,178,114,0), 0 8px 24px rgba(0,0,0,0.5); }
-    100% { box-shadow: 0 0 0 0 rgba(214,178,114,0), 0 8px 24px rgba(0,0,0,0.5); }
+    0%   { box-shadow: 0 0 0 0 rgba(216,181,116,0.55), 0 8px 24px rgba(0,0,0,0.5); }
+    70%  { box-shadow: 0 0 0 13px rgba(216,181,116,0), 0 8px 24px rgba(0,0,0,0.5); }
+    100% { box-shadow: 0 0 0 0 rgba(216,181,116,0), 0 8px 24px rgba(0,0,0,0.5); }
   }
 
-  /* Top HUD */
   .top-bar {
-    position: fixed; top: 18px; left: 22px; right: 22px; z-index: 20;
-    display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+    position: fixed; top: 16px; left: 18px; right: 18px; z-index: 20;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none;
   }
   .brand-card {
     pointer-events: auto; background: var(--bg-glass); border: 1px solid var(--border-glass);
-    backdrop-filter: blur(14px); border-radius: 14px; padding: 12px 18px;
+    backdrop-filter: blur(14px); border-radius: 14px; padding: 11px 16px;
     box-shadow: 0 12px 32px rgba(0,0,0,0.45);
   }
-  .brand-tag { font-size: 10px; letter-spacing: 2.2px; color: var(--gold); font-weight: 700; text-transform: uppercase; }
-  .scene-title { font-size: 18px; font-weight: 600; margin-top: 2px; }
+  .brand-tag { font-size: 10px; letter-spacing: 2px; color: var(--gold); font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .res-badge { background: rgba(216,181,116,0.18); border: 1px solid var(--gold); color: var(--gold); padding: 1px 6px; border-radius: 5px; font-size: 9px; letter-spacing: 1px; }
+  .scene-title { font-size: 17px; font-weight: 600; margin-top: 3px; }
   .scene-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  .controls {
-    pointer-events: auto; display: flex; gap: 8px;
-  }
+  .controls { pointer-events: auto; display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
   .ctrl-btn {
     background: var(--bg-glass); border: 1px solid var(--border-glass); color: var(--text);
-    backdrop-filter: blur(14px); border-radius: 11px; padding: 10px 14px; font-size: 12px; font-weight: 600;
-    cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.18s ease;
+    backdrop-filter: blur(14px); border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.18s ease;
   }
-  .ctrl-btn:hover, .ctrl-btn.active { background: rgba(214, 178, 114, 0.22); border-color: var(--gold); color: #fff; }
+  .ctrl-btn:hover, .ctrl-btn.active { background: rgba(216, 181, 116, 0.24); border-color: var(--gold); color: #fff; }
 
-  /* Bottom Room Dock */
+  /* Bottom Navigation Dock with Category Tabs */
   .dock-wrap {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 20;
-    max-width: calc(100% - 32px);
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 20;
+    max-width: calc(100% - 24px); display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
+  .tabs {
+    display: flex; gap: 6px; background: var(--bg-glass); border: 1px solid var(--border-glass);
+    backdrop-filter: blur(14px); padding: 4px; border-radius: 12px;
+  }
+  .tab-btn {
+    background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+    padding: 5px 12px; border-radius: 8px; cursor: pointer; transition: all 0.16s ease;
+  }
+  .tab-btn.active { background: var(--gold); color: #121216; }
+  .tab-btn:hover:not(.active) { color: #fff; }
+
   .dock {
-    display: flex; gap: 10px; padding: 10px 12px;
+    display: flex; gap: 8px; padding: 9px 10px; max-width: 100%;
     background: var(--bg-glass); border: 1px solid var(--border-glass);
-    backdrop-filter: blur(16px); border-radius: 16px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.55); overflow-x: auto;
+    backdrop-filter: blur(16px); border-radius: 15px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.55); overflow-x: auto; scrollbar-width: thin;
   }
+  .dock::-webkit-scrollbar { height: 5px; }
+  .dock::-webkit-scrollbar-thumb { background: rgba(216,181,116,0.4); border-radius: 4px; }
   .thumb {
-    position: relative; width: 136px; height: 74px; border-radius: 10px; overflow: hidden;
+    position: relative; width: 126px; height: 68px; border-radius: 9px; overflow: hidden;
     cursor: pointer; border: 2px solid transparent; flex-shrink: 0;
     transition: transform 0.18s ease, border-color 0.18s ease;
   }
+  .thumb.hidden-tab { display: none; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.84); transition: filter 0.2s; }
   .thumb:hover { transform: translateY(-2px); }
   .thumb:hover img { filter: brightness(1.0); }
-  .thumb.active { border-color: var(--gold); box-shadow: 0 0 16px var(--gold-glow); }
+  .thumb.active { border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); }
   .thumb.active img { filter: brightness(1.05); }
+  .thumb-badge {
+    position: absolute; top: 4px; left: 5px; font-size: 9px; font-weight: 700;
+    background: rgba(14,14,18,0.82); color: var(--gold); padding: 1px 5px; border-radius: 4px;
+  }
   .thumb-name {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 7px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.88));
-    font-size: 11px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 6px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    font-size: 10.5px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   .hint {
-    position: fixed; bottom: 118px; left: 50%; transform: translateX(-50%); z-index: 15;
-    background: rgba(16,16,20,0.72); border: 1px solid rgba(255,255,255,0.12);
+    position: fixed; bottom: 146px; left: 50%; transform: translateX(-50%); z-index: 15;
+    background: rgba(16,16,20,0.78); border: 1px solid rgba(255,255,255,0.14);
     padding: 6px 14px; border-radius: 20px; font-size: 11px; color: var(--muted);
-    pointer-events: none; transition: opacity 0.6s ease;
+    pointer-events: none; transition: opacity 0.6s ease; white-space: nowrap;
   }
   .hint.hidden { opacity: 0; }
 </style>
@@ -122,15 +145,17 @@
 <body>
 <canvas id="glcanvas"></canvas>
 <div id="hotspots"></div>
-<div id="fade-overlay"></div>
+<div id="fade-overlay"><div class="spinner"></div></div>
 
 <div class="top-bar">
   <div class="brand-card">
-    <div class="brand-tag">404 DESIGN LAB &bull; 8K 360° SANAL TUR</div>
+    <div class="brand-tag">404 DESIGN LAB &bull; 360° SANAL TUR <span class="res-badge" id="res-badge">8K ULTRA HD</span></div>
     <div class="scene-title" id="ui-title">Yükleniyor...</div>
     <div class="scene-sub" id="ui-sub">Mustafa Güloğlu &amp; Hissedarları — Eskicami 2387/433</div>
   </div>
   <div class="controls">
+    <button class="ctrl-btn" id="btn-prev" title="Önceki Nokta">&#9664;</button>
+    <button class="ctrl-btn" id="btn-next" title="Sonraki Nokta">&#9654;</button>
     <button class="ctrl-btn" id="btn-autorotate" title="Otomatik 360° Dönüş">&#10227; Oto Dönüş</button>
     <button class="ctrl-btn" id="btn-zoomin" title="Yakınlaştır">+</button>
     <button class="ctrl-btn" id="btn-zoomout" title="Uzaklaştır">&minus;</button>
@@ -138,72 +163,153 @@
   </div>
 </div>
 
-<div class="hint" id="ui-hint">Sürükleyerek 360° etrafınıza bakın &bull; Tekerlek ile yakınlaştırın &bull; Ok işaretleriyle mekanlar arası geçin</div>
+<div class="hint" id="ui-hint">Sürükleyerek 360° bakın &bull; Tekerlek ile yakınlaştırın &bull; Alttan 12 nokta arasında geçiş yapın</div>
 
 <div class="dock-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" data-filter="all">Tümü (12)</button>
+    <button class="tab-btn" data-filter="ext">Dış Mekan (8)</button>
+    <button class="tab-btn" data-filter="int">İç Mekan (4)</button>
+  </div>
   <div class="dock" id="ui-dock"></div>
 </div>
 
 <script>
 const SCENES = [
   {
-    id: 'front',
-    title: '01. Ön Cephe & Cadde',
-    sub: 'Dış Mekan — Ana Cadde Perspektifi',
-    img: 'panoramas/pano_01.jpg',
-    initYaw: 0, initPitch: 4,
+    id: 'cam01', cat: 'ext', num: '01',
+    title: '01. Ön Sol Cadde (Hero)',
+    sub: 'Dış Mekan — Sol Köşe & Cadde Perspektifi',
+    file: 'pano_01.jpg', initYaw: 0, initPitch: 4,
     hotspots: [
-      { yaw: 56, pitch: -4, label: 'Apartman Girişine Git →', target: 'entrance' }
+      { yaw: 24, pitch: -4, label: 'Ön Cephe Genel →', target: 'cam03' },
+      { yaw: -18, pitch: -4, label: '← Otopark Rampası', target: 'cam07' }
     ]
   },
   {
-    id: 'entrance',
-    title: '02. Apartman Girişi & Arka Avlu',
-    sub: 'Dış Mekan — Ana Giriş Saçağı & Peyzaj Avlusu',
-    img: 'panoramas/pano_02.jpg',
-    initYaw: 0, initPitch: 2,
+    id: 'cam02', cat: 'ext', num: '02',
+    title: '02. Ön Sağ Cadde (Hero)',
+    sub: 'Dış Mekan — Sağ Köşe & Yaya Girişi Aksı',
+    file: 'pano_02.jpg', initYaw: 0, initPitch: 4,
     hotspots: [
-      { yaw: 0, pitch: -6, label: 'Rüzgarlığa Gir (İç Mekan) →', target: 'vestibule' },
-      { yaw: -78, pitch: -4, label: '← Ön Cephe & Cadde', target: 'front' }
+      { yaw: 14, pitch: -4, label: 'Yaya Girişi Kapısı →', target: 'cam04' },
+      { yaw: -28, pitch: -4, label: '← Ön Cephe Genel', target: 'cam03' }
     ]
   },
   {
-    id: 'vestibule',
-    title: '03. Rüzgarlık & Posta Kutuları',
-    sub: 'Zemin Kat Giriş Holü — 16’lı Posta Ünitesi & Cam Bölme',
-    img: 'panoramas/pano_03.jpg',
-    initYaw: 0, initPitch: 0,
+    id: 'cam03', cat: 'ext', num: '03',
+    title: '03. Ön Cephe Genel',
+    sub: 'Dış Mekan — Ana Cadde Karşı Bakış',
+    file: 'pano_03.jpg', initYaw: 0, initPitch: 5,
     hotspots: [
-      { yaw: 0, pitch: -5, label: 'Asansör & Merdiven Holüne Geç →', target: 'elevator' },
-      { yaw: 56, pitch: -5, label: 'Dışarı Çık (Apartman Girişi)', target: 'entrance' }
+      { yaw: -52, pitch: -4, label: '← Ön Sol Cadde', target: 'cam01' },
+      { yaw: 54, pitch: -4, label: 'Yaya Girişine Git →', target: 'cam04' },
+      { yaw: 0, pitch: 26, label: 'Kuşbakışı Drone 360° ↑', target: 'cam08' }
     ]
   },
   {
-    id: 'elevator',
-    title: '04. Asansör & Merdiven Holü',
-    sub: 'Zemin Kat — Asansör Portalı & 18 Basamaklı Merdiven',
-    img: 'panoramas/pano_04.jpg',
-    initYaw: 0, initPitch: 0,
+    id: 'cam04', cat: 'ext', num: '04',
+    title: '04. Yaya Girişi (Cadde)',
+    sub: 'Dış Mekan — Bahçe Yaya Giriş Portalı',
+    file: 'pano_04.jpg', initYaw: 0, initPitch: 2,
     hotspots: [
-      { yaw: -88, pitch: -4, label: '← Zemin Kat Koridoruna İlerle', target: 'corridor' },
-      { yaw: 86, pitch: -4, label: 'Rüzgarlığa Dön →', target: 'vestibule' }
+      { yaw: 4, pitch: -5, label: 'Apartman Girişine Geç →', target: 'cam05' },
+      { yaw: -45, pitch: -4, label: '← Ön Cephe Genel', target: 'cam03' }
     ]
   },
   {
-    id: 'corridor',
-    title: '05. Zemin Kat Ana Koridoru',
-    sub: 'Zemin Kat — Koyu Doğal Taş, Pirinç Aplikler & Oluklu Aynalar',
-    img: 'panoramas/pano_05.jpg',
-    initYaw: 0, initPitch: 0,
+    id: 'cam05', cat: 'ext', num: '05',
+    title: '05. Apartman Girişi (Arka)',
+    sub: 'Dış Mekan — Ana Giriş Saçağı & Karşılama',
+    file: 'pano_05.jpg', initYaw: 0, initPitch: 2,
     hotspots: [
-      { yaw: 0, pitch: -4, label: 'Asansör & Merdiven Holüne Git →', target: 'elevator' }
+      { yaw: 0, pitch: -6, label: 'İçeri Gir: Rüzgarlık →', target: 'cam11' },
+      { yaw: -75, pitch: -4, label: '← Arka Cephe & Bahçe', target: 'cam06' }
+    ]
+  },
+  {
+    id: 'cam06', cat: 'ext', num: '06',
+    title: '06. Arka Cephe & Bahçe',
+    sub: 'Dış Mekan — Peyzajlı Arka Avlu Genel',
+    file: 'pano_06.jpg', initYaw: 0, initPitch: 4,
+    hotspots: [
+      { yaw: -6, pitch: -5, label: 'Apartman Girişine Yaklaş →', target: 'cam05' },
+      { yaw: 42, pitch: 20, label: 'Kuşbakışı Drone 360° ↑', target: 'cam08' }
+    ]
+  },
+  {
+    id: 'cam07', cat: 'ext', num: '07',
+    title: '07. Otopark Rampası (Sol)',
+    sub: 'Dış Mekan — Kapalı Otopark Girişi & Sol Cephe',
+    file: 'pano_07.jpg', initYaw: 0, initPitch: 3,
+    hotspots: [
+      { yaw: 28, pitch: -4, label: 'Ön Sol Caddeye İlerle →', target: 'cam01' },
+      { yaw: 12, pitch: 22, label: 'Kuşbakışı Drone 360° ↑', target: 'cam08' }
+    ]
+  },
+  {
+    id: 'cam08', cat: 'ext', num: '08',
+    title: '08. Kuşbakışı Genel (Drone)',
+    sub: 'Dış Mekan — 360° Havadan Genel Yerleşim',
+    file: 'pano_08.jpg', initYaw: 0, initPitch: -14,
+    hotspots: [
+      { yaw: 0, pitch: -22, label: 'Ön Cepheye İn ↓', target: 'cam03' },
+      { yaw: 24, pitch: -16, label: 'Yaya Girişine İn ↓', target: 'cam04' }
+    ]
+  },
+  {
+    id: 'cam11', cat: 'int', num: '09',
+    title: '09. Rüzgarlık & Posta Kutuları',
+    sub: 'Zemin Kat İç Mekan — Giriş Holü & 16’lı Posta Ünitesi',
+    file: 'pano_11.jpg', initYaw: 0, initPitch: 0,
+    hotspots: [
+      { yaw: 0, pitch: -5, label: 'Asansör & Merdiven Holüne Geç →', target: 'cam10' },
+      { yaw: 56, pitch: -5, label: 'Dışarı Çık (Apartman Girişi)', target: 'cam05' }
+    ]
+  },
+  {
+    id: 'cam10', cat: 'int', num: '10',
+    title: '10. Asansör & Merdiven Holü',
+    sub: 'Zemin Kat İç Mekan — Asansör Portalı & 18 Basamaklı Merdiven',
+    file: 'pano_10.jpg', initYaw: 0, initPitch: 0,
+    hotspots: [
+      { yaw: -88, pitch: -4, label: '← Merdiven Önüne İlerle', target: 'cam12' },
+      { yaw: 86, pitch: -4, label: 'Rüzgarlığa Dön →', target: 'cam11' }
+    ]
+  },
+  {
+    id: 'cam12', cat: 'int', num: '11',
+    title: '11. Merdiven & Asansör Önü',
+    sub: 'Zemin Kat İç Mekan — Antrasit Cam Korkuluk & LED Basamaklar',
+    file: 'pano_12.jpg', initYaw: 0, initPitch: 0,
+    hotspots: [
+      { yaw: 0, pitch: -5, label: 'Asansör & Rüzgarlığa İlerle →', target: 'cam10' },
+      { yaw: 180, pitch: -5, label: '← Zemin Kat Koridoru', target: 'cam09' }
+    ]
+  },
+  {
+    id: 'cam09', cat: 'int', num: '12',
+    title: '12. Zemin Kat Ana Koridoru',
+    sub: 'Zemin Kat İç Mekan — Koyu Doğal Taş, Pirinç Aplikler & Aynalar',
+    file: 'pano_09.jpg', initYaw: 0, initPitch: 0,
+    hotspots: [
+      { yaw: 0, pitch: -4, label: 'Merdiven & Asansör Holüne Git →', target: 'cam12' }
     ]
   }
 ];
 
-// ---- Zero-Dependency WebGL 360 Equirectangular Renderer ----
+// ---- Zero-Dependency True 8K WebGL Equirectangular Engine ----
 const canvas = document.getElementById('glcanvas');
 const gl = canvas.getContext('webgl', { antialias: true, powerPreference: 'high-performance' });
+const maxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+const use8K = maxTexSize >= 8192;
+const PANO_DIR = use8K ? 'panoramas/' : 'panoramas_4k/';
+document.getElementById('res-badge').textContent = use8K ? '8K ULTRA HD' : '4K HD';
+
+const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic')
+              || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')
+              || gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
+const maxAniso = anisoExt ? Math.min(16, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1;
 
 const VS = `
   attribute vec2 aPos;
@@ -226,10 +332,8 @@ const FS = `
     vec2 ndc = vUv * 2.0 - 1.0;
     float tanHalf = tan(uFov * 0.5);
     vec3 dir = normalize(vec3(ndc.x * uAspect * tanHalf, ndc.y * tanHalf, 1.0));
-    // Pitch around X
     float cp = cos(uPitch), sp = sin(uPitch);
     dir = vec3(dir.x, dir.y * cp + dir.z * sp, -dir.y * sp + dir.z * cp);
-    // Yaw around Y
     float cy = cos(uYaw), sy = sin(uYaw);
     dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
 
@@ -266,13 +370,13 @@ const uAspectLoc = gl.getUniformLocation(prog, 'uAspect');
 
 let currentScene = null;
 let yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
-let fovDeg = 74, targetFovDeg = 74;
+let fovDeg = 68, targetFovDeg = 68;
 let autoRotate = false;
 let dragging = false, lastX = 0, lastY = 0;
 const textures = {};
 
 function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.width = Math.floor(window.innerWidth * dpr);
   canvas.height = Math.floor(window.innerHeight * dpr);
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -287,15 +391,20 @@ function loadTexture(scene, cb) {
   img.onload = () => {
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    // Power-of-two (8192x4096 or 4096x2048) -> full trilinear mipmaps + 16x anisotropic sharpness!
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    if (anisoExt) {
+      gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
+    }
     textures[scene.id] = tex;
     cb(tex);
   };
-  img.src = scene.img;
+  img.src = PANO_DIR + scene.file;
 }
 
 const hsContainer = document.getElementById('hotspots');
@@ -325,31 +434,25 @@ function updateHotspotPositions() {
   const cp = Math.cos(-pitch), sp = Math.sin(-pitch);
 
   for (const item of activeHotspotEls) {
-    // World unit vector of hotspot
     const wx = Math.cos(item.pitchRad) * Math.sin(item.yawRad);
     const wy = Math.sin(item.pitchRad);
     const wz = Math.cos(item.pitchRad) * Math.cos(item.yawRad);
-    // Inverse yaw
     const x1 = wx * cy + wz * sy;
     const z1 = -wx * sy + wz * cy;
-    // Inverse pitch
     const y2 = wy * cp + z1 * sp;
     const z2 = -wy * sp + z1 * cp;
     if (z2 <= 0.15) {
-      item.el.style.opacity = '0';
-      item.el.style.pointerEvents = 'none';
+      item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none';
       continue;
     }
     const ndcX = (x1 / z2) / (aspect * tanHalf);
     const ndcY = (y2 / z2) / tanHalf;
     if (Math.abs(ndcX) > 1.2 || Math.abs(ndcY) > 1.2) {
-      item.el.style.opacity = '0';
-      item.el.style.pointerEvents = 'none';
+      item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none';
     } else {
       item.el.style.left = ((ndcX * 0.5 + 0.5) * window.innerWidth) + 'px';
       item.el.style.top  = ((0.5 - ndcY * 0.5) * window.innerHeight) + 'px';
-      item.el.style.opacity = '1';
-      item.el.style.pointerEvents = 'auto';
+      item.el.style.opacity = '1'; item.el.style.pointerEvents = 'auto';
     }
   }
 }
@@ -366,25 +469,56 @@ function goToScene(id) {
       pitch = targetPitch = sc.initPitch * Math.PI / 180;
       document.getElementById('ui-title').textContent = sc.title;
       document.getElementById('ui-sub').textContent = sc.sub;
-      document.querySelectorAll('.thumb').forEach(t => t.classList.toggle('active', t.dataset.id === sc.id));
+      document.querySelectorAll('.thumb').forEach(t => {
+        const isAct = t.dataset.id === sc.id;
+        t.classList.toggle('active', isAct);
+        if (isAct) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
       buildHotspots(sc);
-      setTimeout(() => fadeEl.classList.remove('active'), 80);
+      setTimeout(() => fadeEl.classList.remove('active'), 60);
+      // Preload directly connected neighbor scenes in background!
+      sc.hotspots.forEach(h => {
+        const nb = SCENES.find(s => s.id === h.target);
+        if (nb) loadTexture(nb, () => {});
+      });
     });
-  }, currentScene ? 220 : 10);
+  }, currentScene ? 180 : 10);
 }
 
-// Build bottom room dock
+// Build bottom 12-stop room dock using fast 4K thumbnails
 const dock = document.getElementById('ui-dock');
 for (const sc of SCENES) {
   const t = document.createElement('div');
   t.className = 'thumb';
   t.dataset.id = sc.id;
-  t.innerHTML = `<img src="${sc.img}" alt="${sc.title}"><div class="thumb-name">${sc.title}</div>`;
+  t.dataset.cat = sc.cat;
+  t.innerHTML = `<img src="panoramas_4k/${sc.file}" loading="lazy" alt="${sc.title}"><div class="thumb-badge">${sc.cat === 'ext' ? 'DIŞ' : 'İÇ'} ${sc.num}</div><div class="thumb-name">${sc.title.slice(4)}</div>`;
   t.addEventListener('click', () => goToScene(sc.id));
   dock.appendChild(t);
 }
 
-// Pointer + Wheel Controls
+// Category filter tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.thumb').forEach(t => {
+      t.classList.toggle('hidden-tab', f !== 'all' && t.dataset.cat !== f);
+    });
+  });
+});
+
+// Prev / Next arrows
+document.getElementById('btn-prev').addEventListener('click', () => {
+  const i = SCENES.findIndex(s => s.id === currentScene?.id);
+  goToScene(SCENES[(i - 1 + SCENES.length) % SCENES.length].id);
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  const i = SCENES.findIndex(s => s.id === currentScene?.id);
+  goToScene(SCENES[(i + 1) % SCENES.length].id);
+});
+
 canvas.addEventListener('pointerdown', (e) => {
   dragging = true; lastX = e.clientX; lastY = e.clientY;
   canvas.setPointerCapture(e.pointerId);
@@ -394,7 +528,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (!dragging) return;
   const dx = e.clientX - lastX, dy = e.clientY - lastY;
   lastX = e.clientX; lastY = e.clientY;
-  const sens = (fovDeg / 75) * 0.0032;
+  const sens = (fovDeg / 72) * 0.0031;
   targetYaw -= dx * sens;
   targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy * sens));
 });
@@ -402,22 +536,22 @@ canvas.addEventListener('pointerup', () => dragging = false);
 canvas.addEventListener('pointercancel', () => dragging = false);
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
-  targetFovDeg = Math.max(42, Math.min(102, targetFovDeg + e.deltaY * 0.04));
+  targetFovDeg = Math.max(38, Math.min(98, targetFovDeg + e.deltaY * 0.04));
 }, { passive: false });
 
 document.getElementById('btn-autorotate').addEventListener('click', (e) => {
   autoRotate = !autoRotate;
   e.currentTarget.classList.toggle('active', autoRotate);
 });
-document.getElementById('btn-zoomin').addEventListener('click', () => targetFovDeg = Math.max(42, targetFovDeg - 10));
-document.getElementById('btn-zoomout').addEventListener('click', () => targetFovDeg = Math.min(102, targetFovDeg + 10));
+document.getElementById('btn-zoomin').addEventListener('click', () => targetFovDeg = Math.max(38, targetFovDeg - 10));
+document.getElementById('btn-zoomout').addEventListener('click', () => targetFovDeg = Math.min(98, targetFovDeg + 10));
 document.getElementById('btn-fullscreen').addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen();
   else document.exitFullscreen();
 });
 
 function loop() {
-  if (autoRotate && !dragging) targetYaw += 0.0022;
+  if (autoRotate && !dragging) targetYaw += 0.0020;
   yaw += (targetYaw - yaw) * 0.14;
   pitch += (targetPitch - pitch) * 0.14;
   fovDeg += (targetFovDeg - fovDeg) * 0.14;
@@ -433,9 +567,7 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-// Start at Main Entrance / Corridor or Front Facade (preload adjacent scenes smoothly)
-goToScene('front');
-setTimeout(() => SCENES.forEach(s => loadTexture(s, () => {})), 1200);
+goToScene('cam03');
 requestAnimationFrame(loop);
 </script>
 </body>
