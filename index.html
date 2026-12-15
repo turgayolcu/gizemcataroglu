@@ -2,12 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>ESKİCAMİ 2387/433 — 8K 360° Sanal Tur (12 Nokta) | 404 DESIGN LAB</title>
-<meta name="description" content="Mustafa Güloğlu & Hissedarları — Eskicami 2387/433 Tüm Dış Cephe & Zemin Kat İç Mekan 12 Noktalı 8K 360° İnteraktif Sanal Tur | 404 DESIGN LAB" />
+<meta name="description" content="Mustafa Güloğlu & Hissedarları — Eskicami 2387/433 Tüm Dış Cephe & Zemin Kat İç Mekan 12 Noktalı 360° İnteraktif Sanal Tur | 404 DESIGN LAB" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="ESKİCAMİ 2387/433 — 8K 360° Sanal Tur | 404 DESIGN LAB" />
-<meta property="og:description" content="12 Kamera Noktası: 8 Dış Mekan + 4 Zemin Kat İç Mekan — Gerçek 8K 360° İnteraktif Sanal Tur" />
+<meta property="og:title" content="ESKİCAMİ 2387/433 — 360° Sanal Tur | 404 DESIGN LAB" />
+<meta property="og:description" content="12 Kamera Noktası: 8 Dış Mekan + 4 Zemin Kat İç Mekan — 360° İnteraktif Sanal Tur" />
 <meta property="og:image" content="https://turgayolcu.github.io/gizemcataroglu/og-preview.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -16,154 +16,171 @@
   :root {
     --gold: #d8b574;
     --gold-glow: rgba(216, 181, 116, 0.55);
-    --bg-glass: rgba(16, 16, 20, 0.76);
-    --border-glass: rgba(216, 181, 116, 0.34);
+    --bg-glass: rgba(16, 16, 20, 0.78);
+    --border-glass: rgba(216, 181, 116, 0.36);
     --text: #f6f3ec;
     --muted: #b8b2a6;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0a0c; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); }
-  #glcanvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+    background: #0a0a0c; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text); overscroll-behavior: none;
+  }
+  #glcanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    cursor: grab; display: block; touch-action: none;
+  }
   #glcanvas:active { cursor: grabbing; }
 
   #fade-overlay {
     position: fixed; inset: 0; background: #09090b; opacity: 0; pointer-events: none;
-    transition: opacity 0.28s ease; z-index: 25;
-    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.25s ease; z-index: 25;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   }
-  #fade-overlay.active { opacity: 0.88; }
+  #fade-overlay.active { opacity: 0.9; }
   .spinner {
-    width: 38px; height: 38px; border-radius: 50%;
-    border: 3px solid rgba(216, 181, 116, 0.2); border-top-color: var(--gold);
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid rgba(216, 181, 116, 0.22); border-top-color: var(--gold);
     animation: spin 0.75s linear infinite;
   }
+  #load-msg { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   #hotspots { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
   .hotspot {
     position: absolute; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
     transition: transform 0.2s ease, opacity 0.2s ease;
   }
-  .hotspot:hover { transform: translate(-50%, -50%) scale(1.1); }
+  .hotspot:hover { transform: translate(-50%, -50%) scale(1.08); }
   .hs-ring {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: rgba(16, 16, 20, 0.8); border: 2px solid var(--gold);
-    box-shadow: 0 0 0 6px rgba(216, 181, 116, 0.18), 0 8px 24px rgba(0,0,0,0.55);
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(16, 16, 20, 0.82); border: 2px solid var(--gold);
+    box-shadow: 0 0 0 5px rgba(216, 181, 116, 0.18), 0 8px 20px rgba(0,0,0,0.55);
     display: flex; align-items: center; justify-content: center;
     animation: pulse 2.2s infinite;
   }
-  .hs-ring svg { width: 19px; height: 19px; fill: var(--gold); }
+  .hs-ring svg { width: 18px; height: 18px; fill: var(--gold); }
   .hs-label {
     background: rgba(14, 14, 18, 0.9); border: 1px solid var(--border-glass);
-    color: var(--text); font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
-    padding: 5px 11px; border-radius: 20px; white-space: nowrap;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+    color: var(--text); font-size: 11.5px; font-weight: 600; letter-spacing: 0.2px;
+    padding: 4px 10px; border-radius: 18px; white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5); backdrop-filter: blur(8px);
   }
   @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(216,181,116,0.55), 0 8px 24px rgba(0,0,0,0.5); }
-    70%  { box-shadow: 0 0 0 13px rgba(216,181,116,0), 0 8px 24px rgba(0,0,0,0.5); }
-    100% { box-shadow: 0 0 0 0 rgba(216,181,116,0), 0 8px 24px rgba(0,0,0,0.5); }
+    0%   { box-shadow: 0 0 0 0 rgba(216,181,116,0.55), 0 8px 20px rgba(0,0,0,0.5); }
+    70%  { box-shadow: 0 0 0 12px rgba(216,181,116,0), 0 8px 20px rgba(0,0,0,0.5); }
+    100% { box-shadow: 0 0 0 0 rgba(216,181,116,0), 0 8px 20px rgba(0,0,0,0.5); }
   }
 
   .top-bar {
-    position: fixed; top: 16px; left: 18px; right: 18px; z-index: 20;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none;
+    position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 20;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
   }
   .brand-card {
     pointer-events: auto; background: var(--bg-glass); border: 1px solid var(--border-glass);
-    backdrop-filter: blur(14px); border-radius: 14px; padding: 11px 16px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px; padding: 9px 13px; max-width: 65%;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
   }
-  .brand-tag { font-size: 10px; letter-spacing: 2px; color: var(--gold); font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
-  .res-badge { background: rgba(216,181,116,0.18); border: 1px solid var(--gold); color: var(--gold); padding: 1px 6px; border-radius: 5px; font-size: 9px; letter-spacing: 1px; }
-  .scene-title { font-size: 17px; font-weight: 600; margin-top: 3px; }
-  .scene-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .brand-tag { font-size: 9.5px; letter-spacing: 1.6px; color: var(--gold); font-weight: 700; text-transform: uppercase; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .res-badge { background: rgba(216,181,116,0.18); border: 1px solid var(--gold); color: var(--gold); padding: 1px 5px; border-radius: 4px; font-size: 8.5px; letter-spacing: 0.8px; }
+  .scene-title { font-size: 15px; font-weight: 600; margin-top: 2px; line-height: 1.25; }
+  .scene-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-  .controls { pointer-events: auto; display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+  .controls { pointer-events: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .ctrl-btn {
     background: var(--bg-glass); border: 1px solid var(--border-glass); color: var(--text);
-    backdrop-filter: blur(14px); border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 600;
-    cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.18s ease;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-radius: 9px; padding: 8px 10px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.16s ease;
   }
-  .ctrl-btn:hover, .ctrl-btn.active { background: rgba(216, 181, 116, 0.24); border-color: var(--gold); color: #fff; }
+  .ctrl-btn:hover, .ctrl-btn.active { background: rgba(216, 181, 116, 0.25); border-color: var(--gold); color: #fff; }
 
-  /* Bottom Navigation Dock with Category Tabs */
   .dock-wrap {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 20;
-    max-width: calc(100% - 24px); display: flex; flex-direction: column; align-items: center; gap: 8px;
+    position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 20;
+    width: calc(100% - 20px); max-width: 1120px; display: flex; flex-direction: column; align-items: center; gap: 6px;
   }
   .tabs {
-    display: flex; gap: 6px; background: var(--bg-glass); border: 1px solid var(--border-glass);
-    backdrop-filter: blur(14px); padding: 4px; border-radius: 12px;
+    display: flex; gap: 4px; background: var(--bg-glass); border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding: 3px; border-radius: 10px;
   }
   .tab-btn {
     background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
-    padding: 5px 12px; border-radius: 8px; cursor: pointer; transition: all 0.16s ease;
+    padding: 5px 10px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease;
   }
   .tab-btn.active { background: var(--gold); color: #121216; }
-  .tab-btn:hover:not(.active) { color: #fff; }
 
   .dock {
-    display: flex; gap: 8px; padding: 9px 10px; max-width: 100%;
+    display: flex; gap: 7px; padding: 7px 8px; width: 100%; justify-content: flex-start;
     background: var(--bg-glass); border: 1px solid var(--border-glass);
-    backdrop-filter: blur(16px); border-radius: 15px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.55); overflow-x: auto; scrollbar-width: thin;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
   }
-  .dock::-webkit-scrollbar { height: 5px; }
+  .dock::-webkit-scrollbar { height: 4px; }
   .dock::-webkit-scrollbar-thumb { background: rgba(216,181,116,0.4); border-radius: 4px; }
   .thumb {
-    position: relative; width: 126px; height: 68px; border-radius: 9px; overflow: hidden;
+    position: relative; width: 114px; height: 62px; border-radius: 8px; overflow: hidden;
     cursor: pointer; border: 2px solid transparent; flex-shrink: 0;
-    transition: transform 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.16s ease, border-color 0.16s ease;
   }
   .thumb.hidden-tab { display: none; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.84); transition: filter 0.2s; }
-  .thumb:hover { transform: translateY(-2px); }
-  .thumb:hover img { filter: brightness(1.0); }
-  .thumb.active { border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); }
-  .thumb.active img { filter: brightness(1.05); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.86); }
+  .thumb.active { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
+  .thumb.active img { filter: brightness(1.06); }
   .thumb-badge {
-    position: absolute; top: 4px; left: 5px; font-size: 9px; font-weight: 700;
-    background: rgba(14,14,18,0.82); color: var(--gold); padding: 1px 5px; border-radius: 4px;
+    position: absolute; top: 3px; left: 4px; font-size: 8.5px; font-weight: 700;
+    background: rgba(14,14,18,0.84); color: var(--gold); padding: 1px 4px; border-radius: 4px;
   }
   .thumb-name {
-    position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 6px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.9));
-    font-size: 10.5px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 5px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.92));
+    font-size: 10px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   .hint {
-    position: fixed; bottom: 146px; left: 50%; transform: translateX(-50%); z-index: 15;
-    background: rgba(16,16,20,0.78); border: 1px solid rgba(255,255,255,0.14);
-    padding: 6px 14px; border-radius: 20px; font-size: 11px; color: var(--muted);
-    pointer-events: none; transition: opacity 0.6s ease; white-space: nowrap;
+    position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); z-index: 15;
+    background: rgba(16,16,20,0.8); border: 1px solid rgba(255,255,255,0.14);
+    padding: 5px 12px; border-radius: 18px; font-size: 11px; color: var(--muted);
+    pointer-events: none; transition: opacity 0.6s ease; text-align: center; max-width: 90%;
   }
   .hint.hidden { opacity: 0; }
+
+  @media (max-width: 640px) {
+    .scene-sub { display: none; }
+    .scene-title { font-size: 13.5px; }
+    .ctrl-text { display: none; }
+    .thumb { width: 98px; height: 54px; }
+    .hs-ring { width: 36px; height: 36px; }
+    .hs-label { font-size: 10.5px; }
+  }
 </style>
 </head>
 <body>
 <canvas id="glcanvas"></canvas>
 <div id="hotspots"></div>
-<div id="fade-overlay"><div class="spinner"></div></div>
+<div id="fade-overlay" class="active"><div class="spinner"></div><div id="load-msg">360° Tur Yükleniyor...</div></div>
 
 <div class="top-bar">
   <div class="brand-card">
-    <div class="brand-tag">404 DESIGN LAB &bull; 360° SANAL TUR <span class="res-badge" id="res-badge">8K ULTRA HD</span></div>
+    <div class="brand-tag">404 DESIGN LAB &bull; 360° TUR <span class="res-badge" id="res-badge">HD</span></div>
     <div class="scene-title" id="ui-title">Yükleniyor...</div>
-    <div class="scene-sub" id="ui-sub">Mustafa Güloğlu &amp; Hissedarları — Eskicami 2387/433</div>
+    <div class="scene-sub" id="ui-sub">Eskicami 2387/433 — 12 Kamera Noktası</div>
   </div>
   <div class="controls">
-    <button class="ctrl-btn" id="btn-prev" title="Önceki Nokta">&#9664;</button>
-    <button class="ctrl-btn" id="btn-next" title="Sonraki Nokta">&#9654;</button>
-    <button class="ctrl-btn" id="btn-autorotate" title="Otomatik 360° Dönüş">&#10227; Oto Dönüş</button>
+    <button class="ctrl-btn" id="btn-prev" title="Önceki">&#9664;</button>
+    <button class="ctrl-btn" id="btn-next" title="Sonraki">&#9654;</button>
+    <button class="ctrl-btn" id="btn-autorotate" title="Otomatik Dönüş">&#10227;<span class="ctrl-text"> Oto</span></button>
     <button class="ctrl-btn" id="btn-zoomin" title="Yakınlaştır">+</button>
     <button class="ctrl-btn" id="btn-zoomout" title="Uzaklaştır">&minus;</button>
-    <button class="ctrl-btn" id="btn-fullscreen" title="Tam Ekran">&#x26F6; Tam Ekran</button>
+    <button class="ctrl-btn" id="btn-fullscreen" title="Tam Ekran">&#x26F6;</button>
   </div>
 </div>
 
-<div class="hint" id="ui-hint">Sürükleyerek 360° bakın &bull; Tekerlek ile yakınlaştırın &bull; Alttan 12 nokta arasında geçiş yapın</div>
+<div class="hint" id="ui-hint">Parmağınızla / fareyle sürükleyerek 360° etrafınıza bakın</div>
 
 <div class="dock-wrap">
   <div class="tabs">
@@ -178,7 +195,7 @@
 const SCENES = [
   {
     id: 'cam01', cat: 'ext', num: '01',
-    title: '01. Ön Sol Cadde (Hero)',
+    title: '01. Ön Sol Cadde',
     sub: 'Dış Mekan — Sol Köşe & Cadde Perspektifi',
     file: 'pano_01.jpg', initYaw: 0, initPitch: 4,
     hotspots: [
@@ -188,7 +205,7 @@ const SCENES = [
   },
   {
     id: 'cam02', cat: 'ext', num: '02',
-    title: '02. Ön Sağ Cadde (Hero)',
+    title: '02. Ön Sağ Cadde',
     sub: 'Dış Mekan — Sağ Köşe & Yaya Girişi Aksı',
     file: 'pano_02.jpg', initYaw: 0, initPitch: 4,
     hotspots: [
@@ -209,7 +226,7 @@ const SCENES = [
   },
   {
     id: 'cam04', cat: 'ext', num: '04',
-    title: '04. Yaya Girişi (Cadde)',
+    title: '04. Yaya Girişi',
     sub: 'Dış Mekan — Bahçe Yaya Giriş Portalı',
     file: 'pano_04.jpg', initYaw: 0, initPitch: 2,
     hotspots: [
@@ -219,7 +236,7 @@ const SCENES = [
   },
   {
     id: 'cam05', cat: 'ext', num: '05',
-    title: '05. Apartman Girişi (Arka)',
+    title: '05. Apartman Girişi',
     sub: 'Dış Mekan — Ana Giriş Saçağı & Karşılama',
     file: 'pano_05.jpg', initYaw: 0, initPitch: 2,
     hotspots: [
@@ -229,7 +246,7 @@ const SCENES = [
   },
   {
     id: 'cam06', cat: 'ext', num: '06',
-    title: '06. Arka Cephe & Bahçe',
+    title: '06. Arka Cephe',
     sub: 'Dış Mekan — Peyzajlı Arka Avlu Genel',
     file: 'pano_06.jpg', initYaw: 0, initPitch: 4,
     hotspots: [
@@ -239,7 +256,7 @@ const SCENES = [
   },
   {
     id: 'cam07', cat: 'ext', num: '07',
-    title: '07. Otopark Rampası (Sol)',
+    title: '07. Otopark Rampası',
     sub: 'Dış Mekan — Kapalı Otopark Girişi & Sol Cephe',
     file: 'pano_07.jpg', initYaw: 0, initPitch: 3,
     hotspots: [
@@ -249,7 +266,7 @@ const SCENES = [
   },
   {
     id: 'cam08', cat: 'ext', num: '08',
-    title: '08. Kuşbakışı Genel (Drone)',
+    title: '08. Kuşbakışı Drone',
     sub: 'Dış Mekan — 360° Havadan Genel Yerleşim',
     file: 'pano_08.jpg', initYaw: 0, initPitch: -14,
     hotspots: [
@@ -259,7 +276,7 @@ const SCENES = [
   },
   {
     id: 'cam11', cat: 'int', num: '09',
-    title: '09. Rüzgarlık & Posta Kutuları',
+    title: '09. Rüzgarlık',
     sub: 'Zemin Kat İç Mekan — Giriş Holü & 16’lı Posta Ünitesi',
     file: 'pano_11.jpg', initYaw: 0, initPitch: 0,
     hotspots: [
@@ -269,7 +286,7 @@ const SCENES = [
   },
   {
     id: 'cam10', cat: 'int', num: '10',
-    title: '10. Asansör & Merdiven Holü',
+    title: '10. Asansör Holü',
     sub: 'Zemin Kat İç Mekan — Asansör Portalı & 18 Basamaklı Merdiven',
     file: 'pano_10.jpg', initYaw: 0, initPitch: 0,
     hotspots: [
@@ -279,7 +296,7 @@ const SCENES = [
   },
   {
     id: 'cam12', cat: 'int', num: '11',
-    title: '11. Merdiven & Asansör Önü',
+    title: '11. Merdiven Önü',
     sub: 'Zemin Kat İç Mekan — Antrasit Cam Korkuluk & LED Basamaklar',
     file: 'pano_12.jpg', initYaw: 0, initPitch: 0,
     hotspots: [
@@ -289,7 +306,7 @@ const SCENES = [
   },
   {
     id: 'cam09', cat: 'int', num: '12',
-    title: '12. Zemin Kat Ana Koridoru',
+    title: '12. Ana Koridor',
     sub: 'Zemin Kat İç Mekan — Koyu Doğal Taş, Pirinç Aplikler & Aynalar',
     file: 'pano_09.jpg', initYaw: 0, initPitch: 0,
     hotspots: [
@@ -298,172 +315,217 @@ const SCENES = [
   }
 ];
 
-// ---- Zero-Dependency True 8K WebGL Equirectangular Engine ----
+// Detect mobile/tablet accurately so iOS Safari / WhatsApp WebView NEVER hits WebGL 8K OOM!
+const isMobile = /Android|iPhone|iPad|iPod|Mobile|WhatsApp|Instagram|FBAN|FBAV/i.test(navigator.userAgent)
+                 || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900);
+
 const canvas = document.getElementById('glcanvas');
-const gl = canvas.getContext('webgl', { antialias: true, powerPreference: 'high-performance' });
-const maxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
-const use8K = maxTexSize >= 8192;
-const PANO_DIR = use8K ? 'panoramas/' : 'panoramas_4k/';
-document.getElementById('res-badge').textContent = use8K ? '8K ULTRA HD' : '4K HD';
+const gl = canvas.getContext('webgl', { antialias: !isMobile, alpha: false, powerPreference: 'high-performance' })
+        || canvas.getContext('experimental-webgl', { antialias: false, alpha: false });
 
-const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic')
-              || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')
-              || gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
-const maxAniso = anisoExt ? Math.min(16, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1;
-
-const VS = `
-  attribute vec2 aPos;
-  varying vec2 vUv;
-  void main() {
-    vUv = aPos * 0.5 + 0.5;
-    gl_Position = vec4(aPos, 0.0, 1.0);
-  }
-`;
-const FS = `
-  precision highp float;
-  varying vec2 vUv;
-  uniform sampler2D uTex;
-  uniform float uYaw;
-  uniform float uPitch;
-  uniform float uFov;
-  uniform float uAspect;
-  const float PI = 3.14159265359;
-  void main() {
-    vec2 ndc = vUv * 2.0 - 1.0;
-    float tanHalf = tan(uFov * 0.5);
-    vec3 dir = normalize(vec3(ndc.x * uAspect * tanHalf, ndc.y * tanHalf, 1.0));
-    float cp = cos(uPitch), sp = sin(uPitch);
-    dir = vec3(dir.x, dir.y * cp + dir.z * sp, -dir.y * sp + dir.z * cp);
-    float cy = cos(uYaw), sy = sin(uYaw);
-    dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
-
-    float lon = atan(dir.x, dir.z);
-    float lat = asin(clamp(dir.y, -1.0, 1.0));
-    float u = 0.5 + lon / (2.0 * PI);
-    float v = 0.5 - lat / PI;
-    gl_FragColor = texture2D(uTex, vec2(u, v));
-  }
-`;
-
-function compile(type, src) {
-  const s = gl.createShader(type);
-  gl.shaderSource(s, src); gl.compileShader(s);
-  return s;
-}
-const prog = gl.createProgram();
-gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
-gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
-gl.linkProgram(prog);
-gl.useProgram(prog);
-
-const buf = gl.createBuffer();
-gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-const locPos = gl.getAttribLocation(prog, 'aPos');
-gl.enableVertexAttribArray(locPos);
-gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
-
-const uYawLoc = gl.getUniformLocation(prog, 'uYaw');
-const uPitchLoc = gl.getUniformLocation(prog, 'uPitch');
-const uFovLoc = gl.getUniformLocation(prog, 'uFov');
-const uAspectLoc = gl.getUniformLocation(prog, 'uAspect');
-
-let currentScene = null;
-let yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
-let fovDeg = 68, targetFovDeg = 68;
-let autoRotate = false;
-let dragging = false, lastX = 0, lastY = 0;
-const textures = {};
-
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  canvas.width = Math.floor(window.innerWidth * dpr);
-  canvas.height = Math.floor(window.innerHeight * dpr);
-  gl.viewport(0, 0, canvas.width, canvas.height);
-}
-window.addEventListener('resize', resize);
-resize();
-
-function loadTexture(scene, cb) {
-  if (textures[scene.id]) { cb(textures[scene.id]); return; }
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = () => {
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    // Power-of-two (8192x4096 or 4096x2048) -> full trilinear mipmaps + 16x anisotropic sharpness!
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    if (anisoExt) {
-      gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
-    }
-    textures[scene.id] = tex;
-    cb(tex);
-  };
-  img.src = PANO_DIR + scene.file;
-}
-
-const hsContainer = document.getElementById('hotspots');
 const fadeEl = document.getElementById('fade-overlay');
-let activeHotspotEls = [];
+const loadMsgEl = document.getElementById('load-msg');
 
-function buildHotspots(scene) {
-  hsContainer.innerHTML = '';
-  activeHotspotEls = [];
-  for (const h of scene.hotspots) {
-    const el = document.createElement('div');
-    el.className = 'hotspot';
-    el.innerHTML = `
-      <div class="hs-ring"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
-      <div class="hs-label">${h.label}</div>
-    `;
-    el.addEventListener('click', (e) => { e.stopPropagation(); goToScene(h.target); });
-    hsContainer.appendChild(el);
-    activeHotspotEls.push({ el, yawRad: h.yaw * Math.PI / 180, pitchRad: h.pitch * Math.PI / 180 });
-  }
-}
+if (!gl) {
+  loadMsgEl.textContent = 'Tarayıcınız WebGL desteklemiyor. Lütfen Safari veya Chrome ile açın.';
+} else {
+  const maxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+  // Desktop gets full 8K (8192x4096); Mobile gets crisp zero-crash 4K (4096x2048) with auto-VRAM cleanup!
+  const use8K = !isMobile && maxTexSize >= 8192;
+  const PANO_DIR = use8K ? 'panoramas/' : 'panoramas_4k/';
+  document.getElementById('res-badge').textContent = use8K ? '8K ULTRA HD' : '4K MOBİL HD';
 
-function updateHotspotPositions() {
-  const aspect = window.innerWidth / window.innerHeight;
-  const tanHalf = Math.tan((fovDeg * Math.PI / 180) * 0.5);
-  const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
-  const cp = Math.cos(-pitch), sp = Math.sin(-pitch);
+  const anisoExt = gl.getExtension('EXT_texture_filter_anisotropic')
+                || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic')
+                || gl.getExtension('MOZ_EXT_texture_filter_anisotropic');
+  const maxAniso = anisoExt ? Math.min(isMobile ? 4 : 16, gl.getParameter(anisoExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1;
 
-  for (const item of activeHotspotEls) {
-    const wx = Math.cos(item.pitchRad) * Math.sin(item.yawRad);
-    const wy = Math.sin(item.pitchRad);
-    const wz = Math.cos(item.pitchRad) * Math.cos(item.yawRad);
-    const x1 = wx * cy + wz * sy;
-    const z1 = -wx * sy + wz * cy;
-    const y2 = wy * cp + z1 * sp;
-    const z2 = -wy * sp + z1 * cp;
-    if (z2 <= 0.15) {
-      item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none';
-      continue;
+  const VS = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      gl_Position = vec4(aPos, 0.0, 1.0);
     }
-    const ndcX = (x1 / z2) / (aspect * tanHalf);
-    const ndcY = (y2 / z2) / tanHalf;
-    if (Math.abs(ndcX) > 1.2 || Math.abs(ndcY) > 1.2) {
-      item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none';
-    } else {
-      item.el.style.left = ((ndcX * 0.5 + 0.5) * window.innerWidth) + 'px';
-      item.el.style.top  = ((0.5 - ndcY * 0.5) * window.innerHeight) + 'px';
-      item.el.style.opacity = '1'; item.el.style.pointerEvents = 'auto';
+  `;
+  const FS = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uTex;
+    uniform float uYaw;
+    uniform float uPitch;
+    uniform float uFov;
+    uniform float uAspect;
+    const float PI = 3.14159265359;
+    void main() {
+      vec2 ndc = vUv * 2.0 - 1.0;
+      float tanHalf = tan(uFov * 0.5);
+      vec3 dir = normalize(vec3(ndc.x * uAspect * tanHalf, ndc.y * tanHalf, 1.0));
+      float cp = cos(uPitch), sp = sin(uPitch);
+      dir = vec3(dir.x, dir.y * cp + dir.z * sp, -dir.y * sp + dir.z * cp);
+      float cy = cos(uYaw), sy = sin(uYaw);
+      dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
+
+      float lon = atan(dir.x, dir.z);
+      float lat = asin(clamp(dir.y, -1.0, 1.0));
+      float u = 0.5 + lon / (2.0 * PI);
+      float v = 0.5 - lat / PI;
+      gl_FragColor = texture2D(uTex, vec2(u, v));
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const locPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(locPos);
+  gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uYawLoc = gl.getUniformLocation(prog, 'uYaw');
+  const uPitchLoc = gl.getUniformLocation(prog, 'uPitch');
+  const uFovLoc = gl.getUniformLocation(prog, 'uFov');
+  const uAspectLoc = gl.getUniformLocation(prog, 'uAspect');
+
+  let currentScene = null;
+  let activeTex = null;
+  let yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
+  let fovDeg = isMobile ? 76 : 68, targetFovDeg = fovDeg;
+  let autoRotate = false;
+  let loadToken = 0;
+  const textures = {};
+  const texOrder = [];
+  const MAX_CACHED_TEX = isMobile ? 2 : 6; // Keep mobile WebGL VRAM rock-solid under ~65 MB!
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 2.5);
+    canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+  resize();
+
+  function evictOldTextures(keepId) {
+    while (texOrder.length > MAX_CACHED_TEX) {
+      const oldest = texOrder[0];
+      if (oldest === keepId) {
+        texOrder.push(texOrder.shift());
+        if (texOrder.every(x => x === keepId)) break;
+        continue;
+      }
+      texOrder.shift();
+      if (textures[oldest]) {
+        gl.deleteTexture(textures[oldest]);
+        delete textures[oldest];
+      }
     }
   }
-}
 
-function goToScene(id) {
-  const sc = SCENES.find(s => s.id === id);
-  if (!sc) return;
-  fadeEl.classList.add('active');
-  setTimeout(() => {
+  function loadTexture(scene, cb, onErr) {
+    if (textures[scene.id]) { cb(textures[scene.id]); return; }
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      try {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        if (!isMobile) {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        } else {
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        }
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        if (anisoExt) {
+          gl.texParameterf(gl.TEXTURE_2D, anisoExt.TEXTURE_MAX_ANISOTROPY_EXT, maxAniso);
+        }
+        textures[scene.id] = tex;
+        texOrder.push(scene.id);
+        evictOldTextures(scene.id);
+        cb(tex);
+      } catch (err) {
+        if (onErr) onErr(err);
+      }
+    };
+    img.onerror = (e) => { if (onErr) onErr(e); };
+    img.src = PANO_DIR + scene.file;
+  }
+
+  const hsContainer = document.getElementById('hotspots');
+  let activeHotspotEls = [];
+
+  function buildHotspots(scene) {
+    hsContainer.innerHTML = '';
+    activeHotspotEls = [];
+    for (const h of scene.hotspots) {
+      const el = document.createElement('div');
+      el.className = 'hotspot';
+      el.innerHTML = `
+        <div class="hs-ring"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
+        <div class="hs-label">${h.label}</div>
+      `;
+      el.addEventListener('click', (e) => { e.stopPropagation(); goToScene(h.target); });
+      hsContainer.appendChild(el);
+      activeHotspotEls.push({ el, yawRad: h.yaw * Math.PI / 180, pitchRad: h.pitch * Math.PI / 180 });
+    }
+  }
+
+  function updateHotspotPositions() {
+    const aspect = window.innerWidth / window.innerHeight;
+    const tanHalf = Math.tan((fovDeg * Math.PI / 180) * 0.5);
+    const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
+    const cp = Math.cos(-pitch), sp = Math.sin(-pitch);
+
+    for (const item of activeHotspotEls) {
+      const wx = Math.cos(item.pitchRad) * Math.sin(item.yawRad);
+      const wy = Math.sin(item.pitchRad);
+      const wz = Math.cos(item.pitchRad) * Math.cos(item.yawRad);
+      const x1 = wx * cy + wz * sy;
+      const z1 = -wx * sy + wz * cy;
+      const y2 = wy * cp + z1 * sp;
+      const z2 = -wy * sp + z1 * cp;
+      if (z2 <= 0.15) {
+        item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none';
+        continue;
+      }
+      const ndcX = (x1 / z2) / (aspect * tanHalf);
+      const ndcY = (y2 / z2) / tanHalf;
+      if (Math.abs(ndcX) > 1.15 || Math.abs(ndcY) > 1.15) {
+        item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none';
+      } else {
+        item.el.style.left = ((ndcX * 0.5 + 0.5) * window.innerWidth) + 'px';
+        item.el.style.top  = ((0.5 - ndcY * 0.5) * window.innerHeight) + 'px';
+        item.el.style.opacity = '1'; item.el.style.pointerEvents = 'auto';
+      }
+    }
+  }
+
+  function goToScene(id) {
+    const sc = SCENES.find(s => s.id === id);
+    if (!sc) return;
+    const tok = ++loadToken;
+    loadMsgEl.textContent = sc.title + ' yükleniyor...';
+    fadeEl.classList.add('active');
     loadTexture(sc, (tex) => {
+      if (tok !== loadToken) return;
       currentScene = sc;
+      activeTex = tex;
       gl.bindTexture(gl.TEXTURE_2D, tex);
       yaw = targetYaw = sc.initYaw * Math.PI / 180;
       pitch = targetPitch = sc.initPitch * Math.PI / 180;
@@ -475,100 +537,120 @@ function goToScene(id) {
         if (isAct) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
       buildHotspots(sc);
-      setTimeout(() => fadeEl.classList.remove('active'), 60);
-      // Preload directly connected neighbor scenes in background!
-      sc.hotspots.forEach(h => {
-        const nb = SCENES.find(s => s.id === h.target);
-        if (nb) loadTexture(nb, () => {});
+      setTimeout(() => fadeEl.classList.remove('active'), 50);
+    }, () => {
+      if (tok !== loadToken) return;
+      loadMsgEl.textContent = 'Bağlantı zayıf — tekrar deneniyor...';
+      setTimeout(() => goToScene(id), 1500);
+    });
+  }
+
+  // Build bottom 12-stop room dock with lightweight 12 KB thumbnails (zero mobile RAM spike!)
+  const dock = document.getElementById('ui-dock');
+  for (const sc of SCENES) {
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    t.dataset.id = sc.id;
+    t.dataset.cat = sc.cat;
+    t.innerHTML = `<img src="thumbs/${sc.file}" loading="lazy" alt="${sc.title}"><div class="thumb-badge">${sc.cat === 'ext' ? 'DIŞ' : 'İÇ'} ${sc.num}</div><div class="thumb-name">${sc.title.slice(4)}</div>`;
+    t.addEventListener('click', () => goToScene(sc.id));
+    dock.appendChild(t);
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.thumb').forEach(t => {
+        t.classList.toggle('hidden-tab', f !== 'all' && t.dataset.cat !== f);
       });
     });
-  }, currentScene ? 180 : 10);
-}
-
-// Build bottom 12-stop room dock using fast 4K thumbnails
-const dock = document.getElementById('ui-dock');
-for (const sc of SCENES) {
-  const t = document.createElement('div');
-  t.className = 'thumb';
-  t.dataset.id = sc.id;
-  t.dataset.cat = sc.cat;
-  t.innerHTML = `<img src="panoramas_4k/${sc.file}" loading="lazy" alt="${sc.title}"><div class="thumb-badge">${sc.cat === 'ext' ? 'DIŞ' : 'İÇ'} ${sc.num}</div><div class="thumb-name">${sc.title.slice(4)}</div>`;
-  t.addEventListener('click', () => goToScene(sc.id));
-  dock.appendChild(t);
-}
-
-// Category filter tabs
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.thumb').forEach(t => {
-      t.classList.toggle('hidden-tab', f !== 'all' && t.dataset.cat !== f);
-    });
   });
-});
 
-// Prev / Next arrows
-document.getElementById('btn-prev').addEventListener('click', () => {
-  const i = SCENES.findIndex(s => s.id === currentScene?.id);
-  goToScene(SCENES[(i - 1 + SCENES.length) % SCENES.length].id);
-});
-document.getElementById('btn-next').addEventListener('click', () => {
-  const i = SCENES.findIndex(s => s.id === currentScene?.id);
-  goToScene(SCENES[(i + 1) % SCENES.length].id);
-});
+  document.getElementById('btn-prev').addEventListener('click', () => {
+    const i = SCENES.findIndex(s => s.id === currentScene?.id);
+    goToScene(SCENES[(i - 1 + SCENES.length) % SCENES.length].id);
+  });
+  document.getElementById('btn-next').addEventListener('click', () => {
+    const i = SCENES.findIndex(s => s.id === currentScene?.id);
+    goToScene(SCENES[(i + 1) % SCENES.length].id);
+  });
 
-canvas.addEventListener('pointerdown', (e) => {
-  dragging = true; lastX = e.clientX; lastY = e.clientY;
-  canvas.setPointerCapture(e.pointerId);
-  document.getElementById('ui-hint').classList.add('hidden');
-});
-canvas.addEventListener('pointermove', (e) => {
-  if (!dragging) return;
-  const dx = e.clientX - lastX, dy = e.clientY - lastY;
-  lastX = e.clientX; lastY = e.clientY;
-  const sens = (fovDeg / 72) * 0.0031;
-  targetYaw -= dx * sens;
-  targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy * sens));
-});
-canvas.addEventListener('pointerup', () => dragging = false);
-canvas.addEventListener('pointercancel', () => dragging = false);
-canvas.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  targetFovDeg = Math.max(38, Math.min(98, targetFovDeg + e.deltaY * 0.04));
-}, { passive: false });
+  // Multi-touch (1-finger pan + 2-finger pinch-to-zoom) + Mouse drag
+  const pointers = new Map();
+  let lastPinchDist = 0;
 
-document.getElementById('btn-autorotate').addEventListener('click', (e) => {
-  autoRotate = !autoRotate;
-  e.currentTarget.classList.toggle('active', autoRotate);
-});
-document.getElementById('btn-zoomin').addEventListener('click', () => targetFovDeg = Math.max(38, targetFovDeg - 10));
-document.getElementById('btn-zoomout').addEventListener('click', () => targetFovDeg = Math.min(98, targetFovDeg + 10));
-document.getElementById('btn-fullscreen').addEventListener('click', () => {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-  else document.exitFullscreen();
-});
+  canvas.addEventListener('pointerdown', (e) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    document.getElementById('ui-hint').classList.add('hidden');
+    if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-function loop() {
-  if (autoRotate && !dragging) targetYaw += 0.0020;
-  yaw += (targetYaw - yaw) * 0.14;
-  pitch += (targetPitch - pitch) * 0.14;
-  fovDeg += (targetFovDeg - fovDeg) * 0.14;
+    if (pointers.size === 1) {
+      const sens = (fovDeg / 72) * 0.0033;
+      targetYaw -= dx * sens;
+      targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy * sens));
+    } else if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (lastPinchDist > 0) {
+        targetFovDeg = Math.max(40, Math.min(100, targetFovDeg - (dist - lastPinchDist) * 0.14));
+      }
+      lastPinchDist = dist;
+    }
+  });
+  const endPointer = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinchDist = 0; };
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
 
-  if (currentScene && textures[currentScene.id]) {
-    gl.uniform1f(uYawLoc, yaw);
-    gl.uniform1f(uPitchLoc, pitch);
-    gl.uniform1f(uFovLoc, fovDeg * Math.PI / 180);
-    gl.uniform1f(uAspectLoc, canvas.width / canvas.height);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    updateHotspotPositions();
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    targetFovDeg = Math.max(38, Math.min(98, targetFovDeg + e.deltaY * 0.04));
+  }, { passive: false });
+
+  document.getElementById('btn-autorotate').addEventListener('click', (e) => {
+    autoRotate = !autoRotate;
+    e.currentTarget.classList.toggle('active', autoRotate);
+  });
+  document.getElementById('btn-zoomin').addEventListener('click', () => targetFovDeg = Math.max(38, targetFovDeg - 10));
+  document.getElementById('btn-zoomout').addEventListener('click', () => targetFovDeg = Math.min(98, targetFovDeg + 10));
+  document.getElementById('btn-fullscreen').addEventListener('click', () => {
+    const docEl = document.documentElement;
+    if (!document.fullscreenElement && docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
+    else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  });
+
+  function loop() {
+    if (autoRotate && pointers.size === 0) targetYaw += 0.0020;
+    yaw += (targetYaw - yaw) * 0.15;
+    pitch += (targetPitch - pitch) * 0.15;
+    fovDeg += (targetFovDeg - fovDeg) * 0.15;
+
+    if (currentScene && activeTex) {
+      gl.bindTexture(gl.TEXTURE_2D, activeTex);
+      gl.uniform1f(uYawLoc, yaw);
+      gl.uniform1f(uPitchLoc, pitch);
+      gl.uniform1f(uFovLoc, fovDeg * Math.PI / 180);
+      gl.uniform1f(uAspectLoc, canvas.width / canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      updateHotspotPositions();
+    }
+    requestAnimationFrame(loop);
   }
+
+  goToScene('cam03');
   requestAnimationFrame(loop);
 }
-
-goToScene('cam03');
-requestAnimationFrame(loop);
 </script>
 </body>
 </html>
